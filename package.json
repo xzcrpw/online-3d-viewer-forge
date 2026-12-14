@@ -1,0 +1,19 @@
+{
+  "name": "online-3d-viewer-confluence-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online 3D Viewer for Confluence, migrated from Atlassian Connect to Forge",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "forge lint",
+    "deploy": "npm run build && forge deploy"
+  },
+  "dependencies": {
+    "@forge/bridge": "^5.0.0",
+    "online-3d-viewer": "0.16.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

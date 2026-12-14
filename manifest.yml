@@ -1,0 +1,64 @@
+# Online 3D Viewer for Confluence - Forge version
+# Migrated from the Connect app "online-3d-viewer-confluence" (descriptor: public/atlassian-connect.json in the original repo).
+modules:
+  macro:
+    # Same key as the Connect dynamicContentMacro, so macros already placed on pages keep rendering.
+    - key: online-3d-viewer-confluence-macro
+      resource: viewer
+      title: Online 3D Viewer for Confluence
+      description: Show 3D models attached to the page (glTF, GLB, OBJ, STL, 3DS, PLY, FBX, STEP, IFC and more).
+      icon: resource:viewer;logo.png
+      layout: block
+      # Connect served the macro to everyone who could see the page. Forge needs this opt-in for the same behaviour.
+      unlicensedAccess:
+        - unlicensed
+      # Parameter identifiers are identical to the Connect descriptor, so existing values are picked up from config.
+      parameters:
+        - identifier: file1
+          type: attachment
+        - identifier: file2
+          type: attachment
+        - identifier: file3
+          type: attachment
+        - identifier: file4
+          type: attachment
+        - identifier: file5
+          type: attachment
+      config:
+        resource: config
+        title: Online 3D Viewer for Confluence
+        viewportSize: medium
+        openOnInsert: true
+resources:
+  - key: viewer
+    path: static/viewer
+  - key: config
+    path: static/config
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:attachment:confluence
+    - readonly:content.attachment:confluence
+  content:
+    styles:
+      - unsafe-inline
+  external:
+    # The viewer loads decoders for STEP/IGES, 3DM, IFC and Draco on demand from jsDelivr, as the Connect app did.
+    # No user data goes to this address: only public decoder libraries are downloaded.
+    scripts:
+      - address: https://cdn.jsdelivr.net
+        inScopeEUD: false
+    fetch:
+      client:
+        - address: https://cdn.jsdelivr.net
+          inScopeEUD: false
+app:
+  # Replaced by `forge register` with the new app's id.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+  # Only the owner of the Connect listing can deploy with this key. It links the Forge app to the
+  # existing Marketplace listing, so current installs are replaced by the Forge version.
+  # Remove these two lines to deploy the app as a separate, new app for testing.
+  connect:
+    key: online-3d-viewer-confluence
